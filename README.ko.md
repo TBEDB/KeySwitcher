@@ -6,8 +6,14 @@
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+![KeySwitcher 데모 — Mac 앱과 원격 창을 클릭할 때마다 메뉴바 아이콘이 🍎와 田 모양으로 자동 전환된다](docs/keyswitcher-demo.gif)
+
 🍎 **Mac 사용자를 위한 메뉴바 앱** — Mac에서 Windows 원격 데스크톱이나 가상머신을 쓸 때,
 창을 클릭하는 것만으로 키보드 배열이 자동 전환된다.
+
+기존 도구들은 원격에 드나들 때마다 프로필을 손으로 골라 전환해야 했다.
+KeySwitcher는 그 번거로움을 없앴다 — **지금 사용하는 앱(원격이든 VM이든)을 감지**해서
+원하는 키보드 배열로 자동 전환한다.
 
 Windows 원격/가상머신 앱(Windows App, VMware Fusion, Parallels Desktop) 창을 클릭하면
 **자동으로 command ↔ option이 스왑**되고, 맥 앱으로 돌아오면 원래 Mac 배열로 복원된다.

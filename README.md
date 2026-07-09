@@ -8,9 +8,16 @@ English | [한국어](README.ko.md)
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+![KeySwitcher demo — the menu bar icon flips between 🍎 and a Windows-style grid as you click between a Mac app and a remote window](docs/keyswitcher-demo.gif)
+
 🍎 **A menu bar app for Mac users** — when you use a Windows remote desktop or a
 virtual machine on your Mac, your keyboard layout switches automatically the moment
 you click the window.
+
+Traditional remapping tools make you pick a profile by hand every time you move
+between your Mac and a remote session. KeySwitcher takes that chore away: it
+**detects the app you're working in** — remote desktop or VM — and applies the
+keyboard layout you want, automatically.
 
 Click into a Windows remote/VM app (Windows App, VMware Fusion, Parallels Desktop) and
 **command ↔ option are swapped automatically**; click back into a Mac app and your
