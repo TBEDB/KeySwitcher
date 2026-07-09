@@ -189,11 +189,3 @@ hidutil property --matching '{"VendorID":<VID>,"ProductID":<PID>}' --set '{"User
 - No admin rights required; settings live only in
   `~/Library/Application Support/KeySwitcher/`.
 
-## Limitations & future work
-
-- Browser-based remoting (e.g. Chrome Remote Desktop) cannot be distinguished from
-  the rest of the browser. (Reading tab/window titles would require Accessibility
-  permission — future work.)
-- `hidutil` remapping is simple 1:1 key substitution only. Complex rules such as
-  modifier-conditional mappings would require a CGEventTap approach (which needs the
-  Input Monitoring permission).

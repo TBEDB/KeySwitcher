@@ -170,9 +170,3 @@ hidutil property --matching '{"VendorID":<VID>,"ProductID":<PID>}' --set '{"User
 - **네트워크 통신이 없다.** 어떤 데이터도 외부로 전송하지 않는다.
 - 관리자 권한이 필요 없고, 설정은 `~/Library/Application Support/KeySwitcher/`에만 저장된다.
 
-## 한계 및 향후 과제
-
-- Chrome Remote Desktop처럼 브라우저 안에서 도는 원격은 브라우저 앱 전체와 구분할 수 없다.
-  (탭/창 제목까지 보려면 손쉬운 사용 권한 + Accessibility API가 필요 — 향후 과제)
-- `hidutil` 리매핑은 단순 1:1 키 치환만 가능하다. 조합키 조건부 매핑 같은 복잡한 규칙이
-  필요하면 CGEventTap 방식(입력 모니터링 권한 필요)으로 확장해야 한다.
