@@ -5,8 +5,9 @@ cd "$(dirname "$0")"
 
 APP="build/KeySwitcher.app"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Info.plist "$APP/Contents/"
+cp AppIcon.icns "$APP/Contents/Resources/"
 
 swiftc -O -swift-version 5 -o "$APP/Contents/MacOS/KeySwitcher" Sources/main.swift Sources/Settings.swift Sources/Localization.swift
 codesign --force --sign - "$APP"

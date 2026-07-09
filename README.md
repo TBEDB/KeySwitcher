@@ -77,6 +77,8 @@ open build/KeySwitcher.app
 ```
 
 A 🍎 (Mac mode) / 田 (Windows mode) icon appears in the menu bar.
+The app is ad-hoc signed, so if Gatekeeper blocks the first launch of a copied
+build, right-click → Open.
 
 ### Launch at login
 
@@ -123,13 +125,8 @@ or find its bundle ID with:
 mdls -name kMDItemCFBundleIdentifier "/Applications/AppName.app"
 ```
 
-### Using on another Mac
-
-Just copy `build/KeySwitcher.app`. It is ad-hoc signed, so if Gatekeeper blocks the
-first launch, right-click → Open. Settings are created per Mac, so re-add device
-rules (VID/PID) there via "Add from Connected Keyboards".
-
-### Config file format
+<details>
+<summary><b>Config file format</b> (advanced — for editing <code>config.json</code> directly)</summary>
 
 ```jsonc
 {
@@ -166,6 +163,8 @@ rules (VID/PID) there via "Add from Connected Keyboards".
 The defaults include only the global Windows-mode swap (`L⌘↔L⌥`, `R⌘→R⌥`) and no
 device rules. Add device rules in Settings if a specific keyboard needs different
 mappings.
+
+</details>
 
 ## Manual reset if remappings are left behind
 

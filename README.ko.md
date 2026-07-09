@@ -64,6 +64,7 @@ open build/KeySwitcher.app
 ```
 
 메뉴바에 🍎(Mac 모드) / 田(Windows 모드) 아이콘이 표시된다.
+임시 서명(ad-hoc)이라 복사해 온 빌드의 첫 실행을 Gatekeeper가 막으면 우클릭 → 열기로 통과시킨다.
 
 ### 로그인 시 자동 실행
 
@@ -108,13 +109,8 @@ open build/KeySwitcher.app
 mdls -name kMDItemCFBundleIdentifier "/Applications/앱이름.app"
 ```
 
-### 다른 Mac에서 쓰기
-
-`build/KeySwitcher.app`을 그대로 복사하면 된다. 임시 서명(ad-hoc)이라 처음 실행할 때
-Gatekeeper에 막히면 우클릭 → 열기로 통과시킨다. 설정 파일은 Mac마다 따로 생성되므로
-장치별 규칙(VID/PID)은 그쪽 Mac에서 "연결된 키보드에서 추가"로 다시 잡아주는 게 좋다.
-
-### 설정 파일 형식
+<details>
+<summary><b>설정 파일 형식</b> (고급 — <code>config.json</code>을 직접 수정할 때)</summary>
 
 ```jsonc
 {
@@ -149,6 +145,8 @@ Gatekeeper에 막히면 우클릭 → 열기로 통과시킨다. 설정 파일�
 
 기본값은 Windows 모드에서의 전역 스왑(`L⌘↔L⌥`, `R⌘→R⌥`)만 포함하며 장치별 규칙은
 비어 있다. 특정 키보드에만 다른 매핑이 필요하면 설정 GUI의 "장치별 규칙" 탭에서 추가할 것.
+
+</details>
 
 ## 리매핑이 남았을 때 수동 초기화
 
