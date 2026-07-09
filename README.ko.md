@@ -28,7 +28,7 @@ Windows 원격/가상머신 앱(Windows App, VMware Fusion, Parallels Desktop) �
 - **CrossOver/Wine으로 Windows 전용 앱을 돌리는 사용자** — 해당 앱의 번들 ID만 추가하면 동일 적용
 - **게임 스트리밍(Moonlight, Steam Link 등) 사용자** — 원격 게임 PC의 Alt/Ctrl 위치 그대로
 - **Windows 배열 기계식 키보드를 Mac에 쓰는 사용자** — 원격과 무관하게, 장치별 규칙으로
-  "이 키보드만 항상 ⌘↔⌥ 스왑"이 가능 (Karabiner 설치 불필요)
+  "이 키보드만 항상 ⌘↔⌥ 스왑"이 가능
 
 ## 언어권 프로파일
 
@@ -46,8 +46,8 @@ Windows 원격/가상머신 앱(Windows App, VMware Fusion, Parallels Desktop) �
 ## 동작 원리
 
 - `NSWorkspace.didActivateApplicationNotification`으로 맨 앞 앱이 바뀌는 순간(= 창 클릭)을 감지한다. 별도 권한(손쉬운 사용 등)이 필요 없다.
-- 키 리매핑은 macOS 내장 `hidutil`(IOHIDFamily의 `UserKeyMapping`)로 시스템 레벨에서 적용한다.
-  Karabiner의 Simple Modifications와 같은 계층이라 모든 앱·모든 입력에 즉시 반영된다.
+- 키 리매핑은 macOS 내장 `hidutil`(IOHIDFamily의 `UserKeyMapping`)로 시스템 레벨에서
+  적용하므로 모든 앱·모든 입력에 즉시 반영된다.
 - 전역 매핑을 먼저 적용한 뒤, 장치별(VendorID/ProductID) 매핑으로 덮어쓴다.
 
 ## 빌드 & 실행
@@ -63,14 +63,12 @@ open build/KeySwitcher.app
 
 시스템 설정 → 일반 → 로그인 항목에 `KeySwitcher.app`을 추가.
 
-## ⚠️ Karabiner-Elements와 같이 쓰면 안 됨
+## ⚠️ 다른 키 리매핑 도구와 함께 쓸 때
 
-Karabiner는 키보드 장치를 독점(grab)해서 원시 입력을 직접 읽기 때문에,
-Karabiner가 장치를 잡고 있는 동안에는 `hidutil` 리매핑이 적용되지 않거나 이중 적용될 수 있다.
-이 앱을 쓸 때는 다음 중 하나를 할 것:
-
-- Karabiner-Elements 설정 → **Devices에서 모든 장치의 "Modify events" 체크 해제**, 또는
-- Karabiner-Elements 제거
+가상 드라이버로 키보드 장치를 독점(grab)하는 방식의 리매핑 도구가 켜져 있으면,
+이 앱의 시스템 리매핑이 적용되지 않거나 이중 적용될 수 있다.
+그런 도구를 쓰고 있다면 KeySwitcher를 사용하는 동안 해당 도구의 장치 수정 기능을
+끄거나 도구를 종료할 것.
 
 ## 설정
 
@@ -174,9 +172,3 @@ hidutil property --matching '{"VendorID":<VID>,"ProductID":<PID>}' --set '{"User
   (탭/창 제목까지 보려면 손쉬운 사용 권한 + Accessibility API가 필요 — 향후 과제)
 - `hidutil` 리매핑은 단순 1:1 키 치환만 가능하다. 조합키 조건부 매핑 같은 복잡한 규칙이
   필요하면 CGEventTap 방식(입력 모니터링 권한 필요)으로 확장해야 한다.
-
-## 감사의 말
-
-이 프로젝트는 [Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements)의
-앱 조건부 키 리매핑(`frontmost_application_if`) 기능에서 영감을 받았습니다.
-훌륭한 도구를 퍼블릭 도메인으로 공개해 준 pqrs-org에 감사드립니다.

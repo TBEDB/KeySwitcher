@@ -37,7 +37,6 @@ a remote session.
   Alt/Ctrl positions under your fingers
 - **Mac users with Windows-layout mechanical keyboards** — independent of remoting,
   a per-device rule can keep "always swap ⌘↔⌥ on this keyboard only"
-  (no Karabiner install required)
 
 ## Language profiles
 
@@ -58,8 +57,8 @@ starting points.
 - Detects the frontmost app changing (= your click) via
   `NSWorkspace.didActivateApplicationNotification`. No special permissions needed.
 - Remapping is applied at the system level with macOS's built-in `hidutil`
-  (IOHIDFamily `UserKeyMapping`) — the same layer as Karabiner's Simple
-  Modifications, so it takes effect instantly for every app and every input.
+  (IOHIDFamily `UserKeyMapping`), so it takes effect instantly for every app and
+  every input.
 - Global mappings are applied first, then per-device (VendorID/ProductID) mappings
   override them.
 
@@ -76,15 +75,12 @@ A 🍎 (Mac mode) / 田 (Windows mode) icon appears in the menu bar.
 
 System Settings → General → Login Items → add `KeySwitcher.app`.
 
-## ⚠️ Do not run together with Karabiner-Elements
+## ⚠️ Using alongside other key-remapping tools
 
-Karabiner grabs keyboard devices exclusively and reads raw input, so while it holds
-a device, `hidutil` remappings may not apply or may apply twice. When using this app,
-do one of the following:
-
-- Karabiner-Elements settings → **Devices → uncheck "Modify events"** for all
-  devices, or
-- Uninstall Karabiner-Elements
+Remapping tools that grab keyboard devices exclusively through a virtual driver can
+prevent this app's system remappings from applying, or cause them to apply twice.
+If you use such a tool, disable its device modification (or quit it) while using
+KeySwitcher.
 
 ## Settings
 
@@ -195,10 +191,3 @@ hidutil property --matching '{"VendorID":<VID>,"ProductID":<PID>}' --set '{"User
 - `hidutil` remapping is simple 1:1 key substitution only. Complex rules such as
   modifier-conditional mappings would require a CGEventTap approach (which needs the
   Input Monitoring permission).
-
-## Acknowledgements
-
-This project was inspired by the app-conditional key remapping
-(`frontmost_application_if`) of
-[Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements).
-Thanks to pqrs-org for releasing such a great tool into the public domain.
