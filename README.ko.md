@@ -5,8 +5,11 @@
 ![macOS](https://img.shields.io/badge/macOS-13.0%2B-black?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![Download](https://img.shields.io/github/v/release/TBEDB/KeySwitcher?label=Download&color=success)](https://github.com/TBEDB/KeySwitcher/releases/latest)
 
 ![KeySwitcher 데모 — Mac 앱과 원격 창을 클릭할 때마다 메뉴바 아이콘이 🍎와 田 모양으로 자동 전환된다](docs/keyswitcher-demo.gif)
+
+**[⬇ 최신 버전 다운로드](https://github.com/TBEDB/KeySwitcher/releases/latest)** — zip을 풀고 응용 프로그램 폴더로 이동, 첫 실행은 우클릭 → 열기.
 
 🍎 **Mac 사용자를 위한 메뉴바 앱** — Mac에서 Windows 원격 데스크톱이나 가상머신을 쓸 때,
 창을 클릭하는 것만으로 키보드 배열이 자동 전환된다.
