@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import SwiftUI
+import IOKit.hid
 
 // MARK: - HID Usage Table (Keyboard/Keypad page 0x07)
 // hidutil의 Src/Dst 값은 (0x7 << 32) | usage 형식.
@@ -200,6 +201,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         loadOrCreateConfig()
         setupStatusItem()
         installSignalHandlers()
+        startKeyboardWatcher()
 
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
@@ -208,6 +210,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             object: nil
         )
         syncToFrontmost(force: true)
+    }
+
+    // MARK: 키보드 연결 감지
+
+    // hidutil의 장치별(--matching) 매핑은 이미 연결된 장치에만 적용되므로,
+    // 키보드가 새로 연결되면 현재 모드의 매핑을 다시 적용해 준다.
+    var hidWatcher: IOHIDManager?
+    var reapplyWork: DispatchWorkItem?
+
+    func startKeyboardWatcher() {
+        let manager = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
+        let matching = [
+            kIOHIDDeviceUsagePageKey: kHIDPage_GenericDesktop,
+            kIOHIDDeviceUsageKey: kHIDUsage_GD_Keyboard,
+        ] as CFDictionary
+        IOHIDManagerSetDeviceMatching(manager, matching)
+
+        let context = Unmanaged.passUnretained(self).toOpaque()
+        IOHIDManagerRegisterDeviceMatchingCallback(manager, { context, _, _, _ in
+            guard let context else { return }
+            let delegate = Unmanaged<AppDelegate>.fromOpaque(context).takeUnretainedValue()
+            delegate.scheduleReapply()
+        }, context)
+        IOHIDManagerScheduleWithRunLoop(manager, CFRunLoopGetMain(), CFRunLoopMode.defaultMode.rawValue)
+        hidWatcher = manager
+    }
+
+    /// 연결 이벤트가 몰릴 수 있으므로(초기 열거·동글 재연결) 0.8초 디바운스 후 한 번만 재적용
+    func scheduleReapply() {
+        reapplyWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, self.enabled else { return }
+            apply(mode: self.currentMode, config: self.config)
+        }
+        reapplyWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: work)
     }
 
     func applicationWillTerminate(_ notification: Notification) {

@@ -112,6 +112,12 @@ let strings: [String: LString] = [
         en: "Replaces current mappings with the selected preset"),
     "mappings.title": LString(
         ko: "Windows 모드 매핑", ja: "Windowsモードのマッピング", en: "Windows-mode Mappings"),
+    "mappings.footer": LString(
+        ko: "이 목록을 비워두면 전역 적용 없이, 장치별 규칙에 등록된 키보드에만 매핑이 적용됩니다. 내장 키보드는 그대로 두고 외장 키보드만 바꾸고 싶을 때 유용합니다.",
+        ja: "このリストを空にするとグローバル適用は行われず、デバイス別ルールに登録したキーボードにのみ適用されます。内蔵キーボードはそのままで外付けキーボードだけ変えたい場合に便利です。",
+        en: "Leave this list empty to skip global remapping — only keyboards with device rules are remapped. Useful for keeping the built-in keyboard untouched while remapping external ones."),
+    "preset.short": LString(
+        ko: "프리셋…", ja: "プリセット…", en: "Presets…"),
     "mapping.empty": LString(
         ko: "매핑 없음", ja: "マッピングなし", en: "No mappings"),
 

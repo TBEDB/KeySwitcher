@@ -213,6 +213,8 @@ struct MappingsTab: View {
                     .font(.caption).foregroundColor(.secondary)
             }
             MappingListEditor(title: L("mappings.title"), mappings: $mappings)
+            Text(L("mappings.footer"))
+                .font(.caption).foregroundColor(.secondary)
             Spacer()
         }
         .padding(4)
@@ -297,7 +299,8 @@ struct DeviceRuleEditor: View {
                 }
                 .font(.callout)
                 MappingListEditor(title: L("device.macTitle"), mappings: $rule.macMappings)
-                MappingListEditor(title: L("mappings.title"), mappings: $rule.windowsMappings)
+                MappingListEditor(title: L("mappings.title"), mappings: $rule.windowsMappings,
+                                  showPresets: true)
             }
             .padding(6)
         }
@@ -371,12 +374,23 @@ struct IconRow: View {
 struct MappingListEditor: View {
     let title: String
     @Binding var mappings: [Mapping]
+    var showPresets = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(title).font(.headline)
                 Spacer()
+                if showPresets {
+                    Menu(L("preset.short")) {
+                        ForEach(presets, id: \.id) { preset in
+                            Button("\(preset.name) — \(preset.summary)") {
+                                mappings = preset.mappings
+                            }
+                        }
+                    }
+                    .frame(width: 110)
+                }
                 Button {
                     mappings.append(Mapping(from: "left_command", to: "left_option"))
                 } label: {
