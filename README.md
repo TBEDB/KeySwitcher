@@ -1,4 +1,4 @@
-# KeySwitcher for macOS
+# RemoteKeySwitcher for macOS
 
 > 🇰🇷 **한국어 사용자이신가요? → [한국어 README 보기](README.ko.md)**
 
@@ -7,11 +7,11 @@ English | [한국어](README.ko.md)
 ![macOS](https://img.shields.io/badge/macOS-13.0%2B-black?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-[![Download](https://img.shields.io/github/v/release/TBEDB/KeySwitcher?label=Download&color=success)](https://github.com/TBEDB/KeySwitcher/releases/latest)
+[![Download](https://img.shields.io/github/v/release/TBEDB/RemoteKeySwitcher?label=Download&color=success)](https://github.com/TBEDB/RemoteKeySwitcher/releases/latest)
 
 ![KeySwitcher demo — the menu bar icon flips between 🍎 and a Windows-style grid as you click between a Mac app and a remote window](docs/keyswitcher-demo.gif)
 
-**[⬇ Download the latest release](https://github.com/TBEDB/KeySwitcher/releases/latest)** — unzip, move to /Applications, right-click → Open on first launch.
+**[⬇ Download the latest release](https://github.com/TBEDB/RemoteKeySwitcher/releases/latest)** — unzip, move to /Applications, right-click → Open on first launch.
 
 🍎 **A menu bar app for Mac users** — when you use a Windows remote desktop or a
 virtual machine on your Mac, your keyboard layout switches automatically the moment
